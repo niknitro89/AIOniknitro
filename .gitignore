@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.docker/
+data/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.venv/
+venv/
+*.log
+*.dpapi
+compose.zima-import.yaml
