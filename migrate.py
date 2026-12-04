@@ -18,6 +18,11 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 def import_ext_settings(data, secret):
     settings = copy.deepcopy(DEFAULTS)
     settings['stream'].update(data.get('settings', {}))
+    # ext-search ignored sorting/availability during P2P retrieval. Preserve its
+    # effective behavior rather than converting a previously inert option into an empty list.
+    if not settings['stream'].get('sorting'):
+        settings['stream']['sorting'] = ['language', 'seeders', 'size']
+    settings['stream']['availability'] = 'show-all'
     encrypted = data.get('allDebrid')
     if encrypted:
         if not secret:
@@ -53,6 +58,7 @@ def main():
     try:
         if settings is not None:
             Integrations(store, target).save(settings)
+            store.put('migration:ext-search-preferences', json.loads(args.ext_settings.read_text()).get('settings', {}))
         # A new public URL is chosen explicitly; never retain an old tunnel by accident.
         config = store.get('config')
         if config:
