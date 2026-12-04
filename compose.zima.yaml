@@ -1,0 +1,10 @@
+# Riutilizza il container extto-flaresolverr esistente. Genera EXT_NETWORK con setup.py --zima.
+services:
+  aioniknitro:
+    networks:
+      - default
+      - ext-existing
+networks:
+  ext-existing:
+    external: true
+    name: "${EXT_NETWORK:?Esegui python3 setup.py --zima}"

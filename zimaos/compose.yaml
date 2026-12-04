@@ -1,0 +1,34 @@
+name: aioniknitro
+services:
+  aioniknitro:
+    image: ghcr.io/niknitro89/aioniknitro:latest
+    container_name: aioniknitro
+    restart: always
+    ports:
+      - "7020:7000"
+    environment:
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Imposta una password di almeno 16 caratteri}"
+      SOLVER_URL: http://extto-flaresolverr:8191/v1
+      TZ: Europe/Rome
+    volumes:
+      - /DATA/AppData/aioniknitro/data:/data
+    networks:
+      - default
+      - ext-existing
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+networks:
+  ext-existing:
+    external: true
+    name: extto-torznab-proxy_default
+x-casaos:
+  title:
+    en_us: AIOniknitro
+    custom: AIOniknitro
+  main: aioniknitro
+  category: Media
+  scheme: http
+  port_map: "7020"
+  index: /
+  icon: https://raw.githubusercontent.com/niknitro89/AIOniknitro/main/app/static/icon.svg

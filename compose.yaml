@@ -1,0 +1,34 @@
+name: aioniknitro
+services:
+  aioniknitro:
+    build: .
+    image: aioniknitro:1.0.0
+    container_name: aioniknitro
+    restart: always
+    ports:
+      - "${ADDON_PORT:-7020}:7000"
+    environment:
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Esegui prima python3 setup.py}"
+      TMDB_API_KEY: "${TMDB_API_KEY:-}"
+      SOURCE: "${SOURCE:-ext}"
+      SOLVER_URL: "${SOLVER_URL:-http://flaresolverr:8191/v1}"
+      TORZNAB_URL: "${TORZNAB_URL:-}"
+      TZ: Europe/Rome
+    volumes:
+      - aioniknitro-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  # Avvia solo se non riutilizzi il tuo indexer Prowlarr:
+  # docker compose --profile direct up -d --build
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+    profiles: [direct]
+    restart: always
+    environment:
+      LOG_LEVEL: info
+      TZ: Europe/Rome
+    # Non serve esporre la porta: l'addon lo raggiunge sulla rete Docker.
+volumes:
+  aioniknitro-data:
